@@ -9,15 +9,15 @@ The data used as input for training consists of video files and eaf files. This 
 1. First you need to add your videos and eaf files to the right folders (see the file structure below)
 2. Then you need to create an overview.csv with the create_overview command, which adds those eaf+video files it can find in a nice table structure
 3. After that, run create_pose_csv which adds in the (to be made) file locations of the corresponding .npy files that contain information on keypoints, headpose etc. taken from the videos
-4. Then you create the pose estimations by running process_dataset. This takes a long while. It is strongly recommended to use a GPU for this. The code is built such that it will automatically make use of that if it finds one that is available. 
-5. After that, you can create the label files with create_label_files. This will convert the annotations from the eaf files into annotations in label arrays, where each frame is labeled 0 (neutral/background), 1 (shake), or 2 (nod). The label arrays are saved to output. It will also add start and end frames (need to change this for the dataset???). 
-6. Then, split the dataset into training, validation and test sets with split_dataset. This will split the data in a more-or-less balanced way, meanwhile making sure that each speaker only occurs in one of the splits. 
+4. Then you create the pose estimations by running process_dataset. This takes a long while. It is strongly recommended to use a GPU for this. The code is built in such a way that it will automatically do so if one is available. 
+5. After that, you can create the label files with create_label_files. This will convert the annotations from the eaf files into annotations in label arrays, where each frame is labeled 0 (neutral/background), 1 (shake), or 2 (nod). The label arrays are saved to the output folder. It can also add start and end frames, although this depends on your dataset. The current start and end frames are set to remove the license frames at the beginning and end of the NGT videos.
+6. Then, split the dataset into training, validation and test sets with split_dataset. This will split the data in a more-or-less balanced way, dividing the videos with a shake and nod count, while also making sure that each speaker only occurs in one of the splits. This works best if you have many different speakers.
 
 ## File structure
 We need to add a couple of folders to get the code to find the right file locations. 
 - Data
   - eaf_files
-    - output
+  - output
   - pose_detections
     - boxes
     - headboxes
