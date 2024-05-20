@@ -32,7 +32,9 @@ We need to add a couple of folders to get the code to find the right file locati
 
 ## Dependencies
 This repo was built using python 3.10.12
+
 The code is built to work with videos of 25fps. We therefore advise to convert your videos to 25fps first.
+
 Head pose estimation was done in two steps: 
 1.	Estimation of head bounding box using yolov8n-face
 https://github.com/derronqi/yolov8-face
